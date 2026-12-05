@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/ui";
 
-type Photo = { src: string; alt: string; span?: boolean };
+type Photo = { src: string; alt: string; span?: boolean; contain?: boolean; top?: boolean };
 
 export default function GalleryGrid({ photos }: { photos: Photo[] }) {
   const [index, setIndex] = useState<number | null>(null);
@@ -52,7 +52,9 @@ export default function GalleryGrid({ photos }: { photos: Photo[] }) {
                 alt={p.alt}
                 fill
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className={`${p.contain ? "object-contain" : "object-cover"} ${
+                  p.contain ? "" : p.top ? "object-top" : ""
+                } transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
               />
               <figcaption className="absolute inset-x-0 bottom-0 translate-y-3 bg-gradient-to-t from-forest-deep/85 to-transparent p-5 text-[0.8rem] text-ivory opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                 {p.alt}

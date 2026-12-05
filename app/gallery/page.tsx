@@ -78,7 +78,27 @@ const photos: { src: string; alt: string; span?: boolean }[] = [
   { src: "/photos/pmctc-66.jpg", alt: "A mother holds her child close" },
 ];
 
-const awards: { src: string; alt: string; span?: boolean }[] = [
+const awards: { src: string; alt: string; span?: boolean; contain?: boolean; top?: boolean }[] = [
+  {
+    src: "/photos/awards/ghana-philanthropy-2026-award.webp",
+    alt: "Ghana Philanthropy Conference and Awards 2026 citation: Passion for Mother and Child Training Centre, Outstanding Impact in Women's Empowerment & Livelihood Development",
+    contain: true,
+  },
+  {
+    src: "/photos/awards/ghana-philanthropy-2026-plaque.webp",
+    alt: "PMCTC receiving the Outstanding Impact in Women's Empowerment & Livelihood Development award at the 5th Edition Ghana Philanthropy Conference and Awards, 2026",
+    top: true,
+  },
+  {
+    src: "/photos/awards/ghana-philanthropy-2026-portrait.webp",
+    alt: "Mrs. Alberta Eku-Sika Addo with a guest at the 2026 Ghana Philanthropy Conference and Awards",
+    top: true,
+  },
+  {
+    src: "/photos/awards/ghana-philanthropy-2026-team.webp",
+    alt: "The PMCTC team at the 2026 Ghana Philanthropy Conference and Awards",
+    top: true,
+  },
   {
     src: "/photos/awards/awards-presentation.jpg",
     alt: "Mrs. Alberta Eku-Sika Addo receiving the 100 Africa Most Influential Persons Award",
@@ -127,8 +147,8 @@ export default function GalleryPage() {
         <Container className="py-20 lg:py-24">
           <SectionHeading
             eyebrow="Awards & Recognition"
-            title="Honoured Among Africa's Most Influential."
-            intro="Our Founder and Director, Mrs. Alberta Eku-Sika Addo, was recognised at the 100 Africa Most Influential Persons Award for her work with single mothers and children through PMCTC."
+            title="Honoured for the Work."
+            intro="Our Founder and Director, Mrs. Alberta Eku-Sika Addo, was recognised at the 100 Africa Most Influential Persons Award for her work with single mothers and children through PMCTC. In 2026 the centre itself was honoured at the 5th Edition Ghana Philanthropy Conference and Awards with the Outstanding Impact in Women's Empowerment & Livelihood Development award."
           />
           <div className="mt-12">
             <GalleryGrid photos={awards} />
